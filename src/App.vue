@@ -1,11 +1,30 @@
-<script setup></script>
+<script setup>
+    import { RouterLink, RouterView, useRouter } from 'vue-router'
+    import { useUserStore } from '@/stores/userStore.js'
+    const userStore = useUserStore()
+    const router = useRouter()
+
+    const odjava = async () => {
+        await userStore.odjava();
+        router.push('/login');
+    };
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+    <div class="h-full">
+        <nav v-if="userStore.user" class="flex gap-4 items-center bg-gray-800 text-white px-6 py-3">
+            <RouterLink to="/satovi">Inventar</RouterLink>
+            <button @click="odjava" class="ml-auto bg-rose-600 hover:bg-rose-700 px-3 py-1 rounded">
+                Odjava
+            </button>
+        </nav>
+        <RouterView/>
+    </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+    a.router-link-active {
+        font-weight: bold;
+        text-decoration: underline;
+    }
+</style>

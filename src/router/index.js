@@ -1,8 +1,44 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { auth } from '@/firebase.js'
+
+import LoginView from '@/views/auth/LoginView.vue'
+import SatoviView from '@/views/satovi/SatoviView.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
+    history: createWebHistory(import.meta.env.BASE_URL),
+    routes: [
+        {
+            path: '/',
+            redirect: '/satovi'
+        },
+        {
+            path: '/login',
+            name: 'login',
+            component: LoginView
+        },
+        {
+            path: '/satovi',
+            name: 'satovi',
+            component: SatoviView
+        },
+        {
+            path: '/:pathMatch(.*)*',
+            name: 'NotFound',
+            component: NotFoundView
+        },
+    ],
+})
+
+router.beforeEach(async (to, from) => {
+    await auth.authStateReady()
+
+    if (!auth.currentUser && to.name !== 'login') {
+        return { name: 'login' }
+    }
+    if (auth.currentUser && to.name === 'login') {
+        return { name: 'satovi' }
+    }
 })
 
 export default router
