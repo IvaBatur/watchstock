@@ -80,6 +80,35 @@ const ukupnaKolicina = computed(() => {
 
         await dohvatiSatove()
     }
+    async function korekcija(satId, izbrojano, korisnikId, imeKorisnika) {
+        const satRef = doc(db, 'satovi', satId)
+
+        await runTransaction(db, async (transakcija) => {
+            const satDokument = await transakcija.get(satRef)
+            const sat = satDokument.data()
+            const staroStanje = sat.kolicina
+
+            if (staroStanje === izbrojano) {
+                return
+            }
+
+            transakcija.update(satRef, { kolicina: izbrojano })
+
+            const promjenaRef = doc(collection(db, 'promjene'))
+            transakcija.set(promjenaRef, {
+                satId: satId,
+                nazivSata: sat.marka + ' ' + sat.model,
+                vrsta: 'korekcija',
+                kolicina: izbrojano - staroStanje,
+                staroStanje: staroStanje,
+                novoStanje: izbrojano,
+                korisnikId: korisnikId,
+                imeKorisnika: imeKorisnika,
+                datum: new Date()
+            })
+        })
+    }
+
     return {
         satovi,
         aktivniSatovi,
@@ -87,6 +116,7 @@ const ukupnaKolicina = computed(() => {
         ukupnaKolicina,
         dohvatiSatove,
         dodajSat,
-        promijeniStanje
+        promijeniStanje,
+        korekcija
     }
 })

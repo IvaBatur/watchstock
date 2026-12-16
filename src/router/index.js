@@ -6,6 +6,7 @@ import SatoviView from '@/views/satovi/SatoviView.vue'
 import DodajSatView from '@/views/satovi/DodajSatView.vue'
 import SatView from '@/views/satovi/SatView.vue'
 import IzvjestajView from '@/views/izvjestaj/IzvjestajView.vue'
+import InventuraView from '@/views/inventura/InventuraView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 
 const router = createRouter({
@@ -36,16 +37,23 @@ const router = createRouter({
             component: SatView,
             props: true
         },
+
+        {
+            path: '/izvjestaj',
+            name: 'izvjestaj',
+            component: IzvjestajView
+        },
+        {
+            path: '/inventura',
+            name: 'inventura',
+            component: InventuraView
+        },
         {
             path: '/:pathMatch(.*)*',
             name: 'NotFound',
             component: NotFoundView
         },
-        {
-            path: '/izvjestaj',
-            name: 'izvjestaj',
-            component: IzvjestajView
-        }
+
     ],
 })
 
