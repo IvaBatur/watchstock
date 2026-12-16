@@ -4,6 +4,7 @@ import { auth } from '@/firebase.js'
 import LoginView from '@/views/auth/LoginView.vue'
 import SatoviView from '@/views/satovi/SatoviView.vue'
 import DodajSatView from '@/views/satovi/DodajSatView.vue'
+import SatView from '@/views/satovi/SatView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 
 const router = createRouter({
@@ -27,6 +28,12 @@ const router = createRouter({
             path: '/satovi/novi',
             name: 'dodaj-sat',
             component: DodajSatView
+        },
+        {
+            path: '/satovi/:satId',
+            name: 'sat',
+            component: SatView,
+            props: true
         },
         {
             path: '/:pathMatch(.*)*',

@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { collection, getDocs, addDoc } from 'firebase/firestore'
+import { collection, getDocs, addDoc, doc, runTransaction } from 'firebase/firestore'
 import { db } from '@/firebase.js'
 
 export const useSatoviStore = defineStore('satoviStore', () => {
@@ -44,13 +44,49 @@ const ukupnaKolicina = computed(() => {
         })
         await dohvatiSatove()
     }
+    async function promijeniStanje(satId, vrsta, kolicina, korisnikId, imeKorisnika) {
+        const satRef = doc(db, 'satovi', satId)
 
+        await runTransaction(db, async (transakcija) => {
+            const satDokument = await transakcija.get(satRef)
+            const sat = satDokument.data()
+            const staroStanje = sat.kolicina
+            let novoStanje = 0
+
+            if (vrsta === 'ulaz') {
+                novoStanje = staroStanje + kolicina
+            } else {
+                if (kolicina > staroStanje) {
+                    throw new Error('Nema dovoljno satova na stanju. Trenutno stanje: ' + staroStanje)
+                }
+                novoStanje = staroStanje - kolicina
+            }
+
+            transakcija.update(satRef, { kolicina: novoStanje })
+
+            const promjenaRef = doc(collection(db, 'promjene'))
+            transakcija.set(promjenaRef, {
+                satId: satId,
+                nazivSata: sat.marka + ' ' + sat.model,
+                vrsta: vrsta,
+                kolicina: kolicina,
+                staroStanje: staroStanje,
+                novoStanje: novoStanje,
+                korisnikId: korisnikId,
+                imeKorisnika: imeKorisnika,
+                datum: new Date()
+            })
+        })
+
+        await dohvatiSatove()
+    }
     return {
         satovi,
         aktivniSatovi,
         ukupnaVrijednost,
         ukupnaKolicina,
         dohvatiSatove,
-        dodajSat
+        dodajSat,
+        promijeniStanje
     }
 })

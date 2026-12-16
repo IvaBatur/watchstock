@@ -48,7 +48,9 @@
             <tbody>
                 <tr v-for="sat in filtriraniSatovi" :key="sat.id">
                     <td class="border p-2">{{ sat.marka }}</td>
-                    <td class="border p-2">{{ sat.model }}</td>
+                    <td class="border p-2">
+    <RouterLink :to="`/satovi/${sat.id}`" class="text-blue-600 underline">{{ sat.model }}</RouterLink>
+</td>
                     <td class="border p-2">{{ sat.referentniBroj }}</td>
                     <td class="border p-2 text-right">{{ sat.cijena.toFixed(2) }} €</td>
                     <td class="border p-2 text-right">{{ sat.kolicina }}</td>
