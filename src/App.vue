@@ -14,6 +14,7 @@
     <div class="h-full">
         <nav v-if="userStore.user" class="flex gap-4 items-center bg-gray-800 text-white px-6 py-3">
             <RouterLink to="/satovi">Inventar</RouterLink>
+            <RouterLink to="/izvjestaj">Izvještaj</RouterLink>
             <button @click="odjava" class="ml-auto bg-rose-600 hover:bg-rose-700 px-3 py-1 rounded">
                 Odjava
             </button>
