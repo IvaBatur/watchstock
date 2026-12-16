@@ -18,6 +18,14 @@ export const useSatoviStore = defineStore('satoviStore', () => {
         }
         return ukupno
     })
+
+const ukupnaKolicina = computed(() => {
+        let ukupno = 0
+        for (const sat of aktivniSatovi.value) {
+            ukupno = ukupno + sat.kolicina
+        }
+        return ukupno
+    })
     async function dohvatiSatove() {
         const snapshot = await getDocs(collection(db, 'satovi'))
         satovi.value = []
@@ -41,6 +49,7 @@ export const useSatoviStore = defineStore('satoviStore', () => {
         satovi,
         aktivniSatovi,
         ukupnaVrijednost,
+        ukupnaKolicina,
         dohvatiSatove,
         dodajSat
     }

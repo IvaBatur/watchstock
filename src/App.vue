@@ -17,6 +17,7 @@
             <button @click="odjava" class="ml-auto bg-rose-600 hover:bg-rose-700 px-3 py-1 rounded">
                 Odjava
             </button>
+            <span class="ml-4">{{ userStore.ime }}</span>
         </nav>
         <RouterView/>
     </div>
