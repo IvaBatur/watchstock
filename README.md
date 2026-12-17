@@ -1,38 +1,34 @@
-# watchstock
+# WatchStock
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplikacija za evidenciju zaliha satova u trgovini.
 
-## Recommended IDE Setup
+Tim: 390/24 --> Iva Batur
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Fakultet informatike u Puli: https://fipu.unipu.hr
 
-## Recommended Browser Setup
+Kolegij: Programsko inženjerstvo, http://ntankovic.unipu.hr/pi
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Mentor: doc. dr. sc. Nikola Tanković, http://ntankovic.unipu.hr/
 
-## Customize configuration
+## Opis
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Aplikaciju koriste djelatnici trgovine satovima. Svaki djelatnik ima svoju prijavu (email i lozinka), a račune unaprijed kreira administrator, pa registracije nema. Tako se za svaku promjenu na zalihi zna tko ju je napravio.
 
-## Project Setup
+Funkcionalnosti:
 
-```sh
-npm install
-```
+- prijava i odjava djelatnika
+- pregled svih satova (marka, model, referentni broj, cijena, količina) s ukupnom vrijednošću i količinom zalihe
+- pretraga po marki ili modelu
+- dodavanje novog sata
+- ulaz i izlaz robe; izlaz ne može biti veći od stanja, ni kad više djelatnika radi u isto vrijeme (Firestore transakcija)
+- povijest promjena: za svaki ulaz, izlaz i korekciju sprema se datum, vrsta, količina, staro i novo stanje te djelatnik
+- inventura: djelatnik upiše izbrojano stanje, a razlika se zapisuje kao korekcija
+- arhiviranje satova kojih više nema na stanju (ne brišu se)
+- izvještaj promjena za odabrano razdoblje, s filtrom po djelatniku
 
-### Compile and Hot-Reload for Development
+Tehnologije: Vue 3, Vue Router, Pinia, Tailwind CSS, Firebase Authentication, Firestore
 
-```sh
-npm run dev
-```
+## Prototip
 
-### Compile and Minify for Production
+...
 
-```sh
-npm run build
-```
