@@ -93,7 +93,8 @@
                     <th class="border p-2 text-left">Sat</th>
                     <th class="border p-2 text-left">Vrsta</th>
                     <th class="border p-2 text-right">Količina</th>
-                    <th class="border p-2 text-right">Stanje</th>
+                    <th class="border p-2 text-right">Staro stanje</th>
+                    <th class="border p-2 text-right">Novo stanje</th>
                     <th class="border p-2 text-left">Djelatnik</th>
                 </tr>
             </thead>
@@ -103,7 +104,8 @@
                     <td class="border p-2">{{ promjena.nazivSata }}</td>
                     <td class="border p-2">{{ promjena.vrsta }}</td>
                     <td class="border p-2 text-right">{{ promjena.kolicina }}</td>
-                    <td class="border p-2 text-right">{{ promjena.staroStanje }} → {{ promjena.novoStanje }}</td>
+                    <td class="border p-2 text-right">{{ promjena.staroStanje }}</td>
+                    <td class="border p-2 text-right">{{ promjena.novoStanje }}</td>
                     <td class="border p-2">{{ promjena.imeKorisnika }}</td>
                 </tr>
                 <tr v-if="filtriranePromjene.length === 0">

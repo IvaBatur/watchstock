@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { collection, getDocs, addDoc, doc, runTransaction } from 'firebase/firestore'
+import { collection, getDocs, addDoc, doc, updateDoc, runTransaction } from 'firebase/firestore'
 import { db } from '@/firebase.js'
 
 export const useSatoviStore = defineStore('satoviStore', () => {
@@ -108,6 +108,10 @@ const ukupnaKolicina = computed(() => {
             })
         })
     }
+    async function postaviAktivan(satId, aktivan) {
+        await updateDoc(doc(db, 'satovi', satId), { aktivan: aktivan })
+        await dohvatiSatove()
+    }
 
     return {
         satovi,
@@ -117,6 +121,7 @@ const ukupnaKolicina = computed(() => {
         dohvatiSatove,
         dodajSat,
         promijeniStanje,
-        korekcija
+        korekcija,
+        postaviAktivan
     }
 })

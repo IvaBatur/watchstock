@@ -39,19 +39,35 @@
         }
         spremanje.value = false
     }
+
+    const promijeniAktivan = async (aktivan) => {
+        try {
+            await satoviStore.postaviAktivan(props.satId, aktivan)
+            response.value.error = false
+            if (aktivan) {
+                response.value.message = 'Sat je vraćen u inventar.'
+            } else {
+                response.value.message = 'Sat je arhiviran.'
+            }
+        } catch (error) {
+            response.value.error = true
+            response.value.message = error.message
+        }
+    }
 </script>
 
 <template>
     <div class="p-6">
-        <RouterLink to="/satovi" class="text-blue-600 underline">← Natrag na inventar</RouterLink>
+        <RouterLink to="/satovi" class="text-blue-600 underline">natrag na inventar</RouterLink>
 
         <div v-if="sat" class="mt-4">
             <h1 class="text-2xl font-bold">{{ sat.marka }} {{ sat.model }}</h1>
+            <p v-if="!sat.aktivan" class="text-gray-500 font-bold">Arhiviran</p>
             <p>Referentni broj: {{ sat.referentniBroj }}</p>
             <p>Cijena: {{ sat.cijena.toFixed(2) }} €</p>
             <p>Trenutno stanje: <b>{{ sat.kolicina }}</b></p>
 
-            <form @submit.prevent="spremi" class="flex flex-col gap-3 w-80 mt-6">
+            <form v-if="sat.aktivan" @submit.prevent="spremi" class="flex flex-col gap-3 w-80 mt-6">
                 <h2 class="text-xl font-bold">Ulaz / izlaz robe</h2>
 
                 <select v-model="vrsta" class="border rounded p-2">
@@ -64,10 +80,24 @@
                 <button type="submit" :disabled="spremanje" class="bg-blue-500 hover:bg-blue-700 disabled:bg-gray-400 text-white font-bold py-2 px-4 rounded">
                     {{ spremanje ? 'Spremam...' : 'Spremi' }}
                 </button>
-
-                <span :class="response.error ? 'text-rose-600' : 'text-emerald-600'">{{ response.message }}</span>
             </form>
+
+            <div class="mt-6">
+                <button v-if="sat.aktivan" @click="promijeniAktivan(false)" :disabled="sat.kolicina > 0" class="bg-gray-600 hover:bg-gray-800 disabled:bg-gray-300 text-white font-bold py-2 px-4 rounded">
+                    Arhiviraj
+                </button>
+                <p v-if="sat.aktivan && sat.kolicina > 0" class="text-sm text-gray-500 mt-1">
+                    Arhivirati se može samo sat kojeg nema na stanju.
+                </p>
+
+                <button v-if="!sat.aktivan" @click="promijeniAktivan(true)" class="bg-emerald-600 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded">
+                    Vrati u inventar
+                </button>
+            </div>
+
+            <p class="mt-4" :class="response.error ? 'text-rose-600' : 'text-emerald-600'">{{ response.message }}</p>
         </div>
+
         <div v-else class="mt-4 text-rose-600">
             Sat nije pronađen.
         </div>
