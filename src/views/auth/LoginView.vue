@@ -23,14 +23,14 @@
 </script>
 
 <template>
-    <div class="h-full flex justify-center items-center bg-gray-100">
-        <form @submit.prevent="login" class="flex flex-col gap-3 bg-white p-6 rounded-lg shadow w-80">
-            <h2 class="text-2xl font-bold">Prijava djelatnika</h2>
+    <div class="h-full flex justify-center items-center bg-cover bg-center" style="background-image: url('/pozadina (2).jpg')">
+        <form @submit.prevent="login" class="flex flex-col gap-4 bg-white/90 p-10 rounded-xl shadow-lg w-[28rem]">
+            <h2 class="text-3xl font-bold text-center">WatchStock</h2>
+            <p class="text-center text-gray-600">Prijava djelatnika</p>
             <hr>
-            <input v-model="email" type="email" placeholder="Email..." class="border rounded p-2">
-            <input v-model="password" type="password" placeholder="Lozinka..." class="border rounded p-2">
-            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                Prijavi se
+            <input v-model="email" type="email" placeholder="Email..." class="border rounded p-3">
+            <input v-model="password" type="password" placeholder="Lozinka..." class="border rounded p-3">
+            <button type="submit" class="bg-blue-900 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded"> Prijavi se
             </button>
             <span :class="response.error ? 'text-rose-600' : 'text-emerald-600'">{{ response.message }}</span>
         </form>
