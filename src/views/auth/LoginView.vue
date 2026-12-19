@@ -23,7 +23,8 @@
 </script>
 
 <template>
-    <div class="h-full flex justify-center items-center bg-cover bg-center" style="background-image: url('/pozadina (2).jpg')">
+    <div
+    < class="min-h-screen flex justify-center items-center bg-cover bg-center" style="background-image: url('/pozadina (2).jpg')">
         <form @submit.prevent="login" class="flex flex-col gap-4 bg-white/90 p-10 rounded-xl shadow-lg w-[28rem]">
             <h2 class="text-3xl font-bold text-center">WatchStock</h2>
             <p class="text-center text-gray-600">Prijava djelatnika</p>
