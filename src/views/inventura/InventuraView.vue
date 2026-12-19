@@ -48,34 +48,38 @@
 </script>
 
 <template>
-    <div class="p-6">
+    <div class="max-w-4xl mx-auto p-6">
         <h1 class="text-3xl font-bold mb-2">Inventura</h1>
-        <p class="mb-4">Upiši koliko je satova stvarno izbrojano u trgovini.</p>
+        <p class="mb-4 text-gray-600">Upiši koliko je satova stvarno izbrojano u trgovini.</p>
 
-        <table class="w-full border">
-            <thead class="bg-gray-100">
-                <tr>
-                    <th class="border p-2 text-left">Sat</th>
-                    <th class="border p-2 text-right">U aplikaciji</th>
-                    <th class="border p-2 text-right">Izbrojano</th>
-                    <th class="border p-2 text-right">Razlika</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="sat in satoviStore.aktivniSatovi" :key="sat.id">
-                    <td class="border p-2">{{ sat.marka }} {{ sat.model }}</td>
-                    <td class="border p-2 text-right">{{ sat.kolicina }}</td>
-                    <td class="border p-2 text-right">
-                        <input v-model.number="izbrojano[sat.id]" type="number" min="0" class="border rounded p-1 w-24 text-right">
-                    </td>
-                    <td class="border p-2 text-right" :class="izbrojano[sat.id] !== sat.kolicina ? 'text-rose-600 font-bold' : ''">
-                        {{ izbrojano[sat.id] - sat.kolicina }}
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-blue-900 text-white">
+                    <tr>
+                        <th class="p-3 text-left">Sat</th>
+                        <th class="p-3 text-left">Referentni broj</th>
+                        <th class="p-3 text-right">U aplikaciji</th>
+                        <th class="p-3 text-right">Izbrojano</th>
+                        <th class="p-3 text-right">Razlika</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="sat in satoviStore.aktivniSatovi" :key="sat.id" class="border-t hover:bg-gray-50">
+                        <td class="p-3">{{ sat.marka }} {{ sat.model }}</td>
+                        <td class="p-3">{{ sat.referentniBroj }}</td>
+                        <td class="p-3 text-right">{{ sat.kolicina }}</td>
+                        <td class="p-3 text-right">
+                            <input v-model.number="izbrojano[sat.id]" type="number" min="0" class="border rounded-lg p-1 w-20 text-right">
+                        </td>
+                        <td class="p-3 text-right" :class="izbrojano[sat.id] !== sat.kolicina ? 'text-rose-600 font-bold' : ''">
+                            {{ izbrojano[sat.id] - sat.kolicina }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        <button @click="spremi" :disabled="spremanje || razlike.length === 0" class="mt-4 bg-blue-500 hover:bg-blue-700 disabled:bg-gray-400 text-white font-bold py-2 px-4 rounded">
+        <button @click="spremi" :disabled="spremanje || razlike.length === 0" class="mt-4 bg-blue-900 hover:bg-blue-700 disabled:bg-gray-400 text-white font-bold py-2 px-4 rounded-lg">
             {{ spremanje ? 'Spremam...' : 'Spremi inventuru (' + razlike.length + ' razlika)' }}
         </button>
 

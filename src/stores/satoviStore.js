@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { collection, getDocs, addDoc, doc, updateDoc, runTransaction } from 'firebase/firestore'
+import { collection, getDocs, doc, updateDoc, runTransaction } from 'firebase/firestore'
 import { db } from '@/firebase.js'
 
 export const useSatoviStore = defineStore('satoviStore', () => {
@@ -33,15 +33,35 @@ const ukupnaKolicina = computed(() => {
             satovi.value.push({ id: dokument.id, ...dokument.data() })
         })
     }
-    async function dodajSat(noviSat) {
-        await addDoc(collection(db, 'satovi'), {
-            marka: noviSat.marka,
-            model: noviSat.model,
-            referentniBroj: noviSat.referentniBroj,
-            cijena: noviSat.cijena,
-            kolicina: 0,
-            aktivan: true
+        async function dodajSat(noviSat, korisnikId, imeKorisnika) {
+        const satRef = doc(collection(db, 'satovi'))
+
+        await runTransaction(db, async (transakcija) => {
+            transakcija.set(satRef, {
+                marka: noviSat.marka,
+                model: noviSat.model,
+                referentniBroj: noviSat.referentniBroj.trim().toUpperCase(),
+                cijena: noviSat.cijena,
+                kolicina: noviSat.kolicina,
+                aktivan: true
+            })
+
+            if (noviSat.kolicina > 0) {
+                const promjenaRef = doc(collection(db, 'promjene'))
+                transakcija.set(promjenaRef, {
+                    satId: satRef.id,
+                    nazivSata: noviSat.marka + ' ' + noviSat.model,
+                    vrsta: 'ulaz',
+                    kolicina: noviSat.kolicina,
+                    staroStanje: 0,
+                    novoStanje: noviSat.kolicina,
+                    korisnikId: korisnikId,
+                    imeKorisnika: imeKorisnika,
+                    datum: new Date()
+                })
+            }
         })
+
         await dohvatiSatove()
     }
     async function promijeniStanje(satId, vrsta, kolicina, korisnikId, imeKorisnika) {

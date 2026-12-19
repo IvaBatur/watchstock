@@ -58,60 +58,64 @@
 </script>
 
 <template>
-    <div class="p-6">
+    <div class="max-w-5xl mx-auto p-6">
         <h1 class="text-3xl font-bold mb-4">Izvještaj promjena</h1>
 
-        <form @submit.prevent="prikazi" class="flex gap-3 items-end mb-4">
+        <form @submit.prevent="prikazi" class="flex gap-4 items-end bg-white p-4 rounded-xl shadow mb-4">
             <div class="flex flex-col">
                 <label>Od</label>
-                <input v-model="odDatum" type="date" class="border rounded p-2">
+                <input v-model="odDatum" type="date" class="border rounded-lg p-2">
             </div>
             <div class="flex flex-col">
                 <label>Do</label>
-                <input v-model="doDatum" type="date" class="border rounded p-2">
+                <input v-model="doDatum" type="date" class="border rounded-lg p-2">
             </div>
             <div class="flex flex-col">
                 <label>Djelatnik</label>
-                <select v-model="odabraniDjelatnik" class="border rounded p-2">
+                <select v-model="odabraniDjelatnik" class="border rounded-lg p-2">
                     <option value="">Svi</option>
                     <option v-for="djelatnik in djelatnici" :key="djelatnik.id" :value="djelatnik.id">
                         {{ djelatnik.ime }}
                     </option>
                 </select>
             </div>
-            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            <button type="submit" class="bg-blue-900 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
                 Prikaži
             </button>
         </form>
 
         <p v-if="response.error" class="text-rose-600 mb-4">{{ response.message }}</p>
 
-        <table class="w-full border">
-            <thead class="bg-gray-100">
-                <tr>
-                    <th class="border p-2 text-left">Datum</th>
-                    <th class="border p-2 text-left">Sat</th>
-                    <th class="border p-2 text-left">Vrsta</th>
-                    <th class="border p-2 text-right">Količina</th>
-                    <th class="border p-2 text-right">Staro stanje</th>
-                    <th class="border p-2 text-right">Novo stanje</th>
-                    <th class="border p-2 text-left">Djelatnik</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="promjena in filtriranePromjene" :key="promjena.id">
-                    <td class="border p-2">{{ promjena.datum.toDate().toLocaleString('hr-HR') }}</td>
-                    <td class="border p-2">{{ promjena.nazivSata }}</td>
-                    <td class="border p-2">{{ promjena.vrsta }}</td>
-                    <td class="border p-2 text-right">{{ promjena.kolicina }}</td>
-                    <td class="border p-2 text-right">{{ promjena.staroStanje }}</td>
-                    <td class="border p-2 text-right">{{ promjena.novoStanje }}</td>
-                    <td class="border p-2">{{ promjena.imeKorisnika }}</td>
-                </tr>
-                <tr v-if="filtriranePromjene.length === 0">
-                    <td colspan="6" class="border p-2 text-center text-gray-500">Nema promjena u odabranom razdoblju.</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-blue-900 text-white">
+                    <tr>
+                        <th class="p-3 text-left">Datum</th>
+                        <th class="p-3 text-left">Sat</th>
+                        <th class="p-3 text-left">Vrsta</th>
+                        <th class="p-3 text-right">Količina</th>
+                        <th class="p-3 text-right">Staro stanje</th>
+                        <th class="p-3 text-right">Novo stanje</th>
+                        <th class="p-3 text-left">Djelatnik</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="promjena in filtriranePromjene" :key="promjena.id" class="border-t hover:bg-gray-50">
+                        <td class="p-3">{{ promjena.datum.toDate().toLocaleString('hr-HR') }}</td>
+                        <td class="p-3">{{ promjena.nazivSata }}</td>
+                        <td class="p-3 font-bold" :class="promjena.vrsta === 'ulaz' ? 'text-emerald-600' : promjena.vrsta === 'izlaz' ? 'text-rose-600' : 'text-amber-600'">
+                            {{ promjena.vrsta }}
+                        </td>
+                        <td class="p-3 text-right">{{ promjena.kolicina }}</td>
+                        <td class="p-3 text-right">{{ promjena.staroStanje }}</td>
+                        <td class="p-3 text-right">{{ promjena.novoStanje }}</td>
+                        <td class="p-3">{{ promjena.imeKorisnika }}</td>
+                    </tr>
+                    <tr v-if="filtriranePromjene.length === 0">
+                        <td colspan="7" class="p-3 text-center text-gray-500">Nema promjena u odabranom razdoblju.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </template>

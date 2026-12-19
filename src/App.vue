@@ -11,15 +11,16 @@
 </script>
 
 <template>
-    <div class="h-full">
-        <nav v-if="userStore.user" class="flex gap-4 items-center bg-gray-800 text-white px-6 py-3">
+    <div class="min-h-full bg-gray-100">
+        <nav v-if="userStore.user" class="flex gap-6 items-center bg-gray-800 text-white px-6 py-3">
+            <span class="font-bold text-lg">WatchStock</span>
             <RouterLink to="/satovi">Inventar</RouterLink>
             <RouterLink to="/izvjestaj">Izvještaj</RouterLink>
             <RouterLink to="/inventura">Inventura</RouterLink>
-            <button @click="odjava" class="ml-auto bg-rose-600 hover:bg-rose-700 px-3 py-1 rounded">
+            <span class="ml-auto">{{ userStore.ime }}</span>
+            <button @click="odjava" class="bg-rose-600 hover:bg-rose-700 px-3 py-1 rounded-lg">
                 Odjava
             </button>
-            <span class="ml-4">{{ userStore.ime }}</span>
         </nav>
         <RouterView/>
     </div>
