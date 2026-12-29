@@ -18,6 +18,13 @@ return popis.filter(
     sat.model.toLowerCase().includes(tekst),
 );
 });
+const ukupnoKolicina = computed(() =>
+    filtriraniSatovi.value.reduce((zbroj, sat) => zbroj + sat.kolicina, 0)
+)
+
+const ukupnoVrijednost = computed(() =>
+    filtriraniSatovi.value.reduce((zbroj, sat) => zbroj + sat.cijena * sat.kolicina, 0)
+)
 onMounted(async () => {
 try {
     await satoviStore.dohvatiSatove();
@@ -74,8 +81,8 @@ try {
                 <tfoot class="bg-gray-100 font-bold border-t">
                     <tr>
                         <td colspan="3" class="p-3 text-right">Ukupno:</td>
-                        <td class="p-3 text-right">{{ satoviStore.ukupnaVrijednost.toFixed(2) }} €</td>
-                        <td class="p-3 text-right">{{ satoviStore.ukupnaKolicina }}</td>
+                        <td class="p-3 text-right">{{ ukupnoVrijednost.toFixed(2) }} €</td>
+                        <td class="p-3 text-right">{{ ukupnoKolicina }}</td>
                     </tr>
                 </tfoot>
             </table>
