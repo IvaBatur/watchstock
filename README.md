@@ -30,5 +30,4 @@ Tehnologije: Vue 3, Vue Router, Pinia, Tailwind CSS, Firebase Authentication, Fi
 
 ## Prototip
 
-...
-
+[Figma prototip](https://www.figma.com/proto/ZeDtxUAtAKv7gzaNBYlXnd/WatchStock?node-id=0-1&t=JF4xd9VonKECrASJ-1)
